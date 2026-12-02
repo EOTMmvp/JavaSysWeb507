@@ -1,0 +1,480 @@
+/* =========================================================
+   1. CONFIGURACIÓN GENERAL
+========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --azul-principal: #0b74de;
+    --azul-oscuro: #17365d;
+    --azul-suave: #eef6ff;
+    --gris-texto: #5f738a;
+    --gris-borde: #d9e6f2;
+    --fondo: linear-gradient(135deg, #f8fbff 0%, #eef5fb 45%, #f7fafc 100%);
+    --verde-ok: #166534;
+    --verde-bg: #f0fdf4;
+    --verde-border: #86efac;
+    --rojo-error: #991b1b;
+    --rojo-bg: #fef2f2;
+    --rojo-border: #fecaca;
+    --dorado: #f5b301;
+    --sombra: 0 20px 45px rgba(23, 54, 93, 0.15);
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--azul-oscuro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   2. ENCABEZADO
+========================================================= */
+.encabezado {
+    width: 100%;
+    padding: 38px 20px 10px;
+    text-align: center;
+}
+
+.marca {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 24px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(11, 116, 222, 0.08);
+}
+
+.icono-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0b74de, #085bb0);
+    color: #ffffff;
+    font-size: 42px;
+    flex-shrink: 0;
+    box-shadow: 0 10px 24px rgba(11, 116, 222, 0.28);
+}
+
+.marca-texto {
+    text-align: left;
+}
+
+.marca-texto h1 {
+    margin-bottom: 6px;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nombre-azul {
+    color: var(--azul-principal);
+}
+
+.nombre-oscuro {
+    color: var(--azul-oscuro);
+}
+
+.marca-texto p {
+    color: var(--gris-texto);
+    font-size: 15px;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.slogan {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #fff7d6;
+    color: #8a5a00;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   3. ÁREA PRINCIPAL
+========================================================= */
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 35px 20px 50px;
+}
+
+
+/* =========================================================
+   4. TARJETA DEL FORMULARIO
+========================================================= */
+.formulario {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    min-height: 460px;
+    padding: 48px 50px 42px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e5edf6;
+    border-radius: 22px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+.formulario::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(11, 116, 222, 0.13), transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.formulario::after {
+    content: "";
+    position: absolute;
+    bottom: -130px;
+    left: -130px;
+    width: 270px;
+    height: 270px;
+    background: radial-gradient(circle, rgba(245, 179, 1, 0.10), transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   5. ANIMALITOS DECORATIVOS
+========================================================= */
+.animalito {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(23, 54, 93, 0.12);
+    font-size: 24px;
+    z-index: 1;
+    user-select: none;
+}
+
+.animal-1 {
+    top: 22px;
+    right: 22px;
+}
+
+.animal-2 {
+    top: 88px;
+    right: 70px;
+}
+
+.animal-3 {
+    bottom: 30px;
+    left: 26px;
+}
+
+.animal-4 {
+    bottom: 92px;
+    left: 80px;
+}
+
+
+/* =========================================================
+   6. TÍTULOS Y TEXTO
+========================================================= */
+.formulario h2 {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 10px;
+    font-size: 29px;
+    text-align: center;
+    color: var(--azul-oscuro);
+}
+
+.formulario > p {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 26px;
+    color: var(--gris-texto);
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================================================
+   7. MENSAJES
+========================================================= */
+.mensaje-error,
+.mensaje-aviso {
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+    margin: 0 auto 18px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mensaje-error {
+    border: 1px solid var(--rojo-border);
+    background-color: var(--rojo-bg);
+    color: var(--rojo-error);
+}
+
+.mensaje-aviso {
+    border: 1px solid var(--verde-border);
+    background-color: var(--verde-bg);
+    color: var(--verde-ok);
+}
+
+
+/* =========================================================
+   8. FORMULARIO
+========================================================= */
+.formulario form {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.grupo-campo {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 58px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    border: 2px solid var(--gris-borde);
+    border-radius: 12px;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.grupo-campo:focus-within {
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 4px rgba(11, 116, 222, 0.10);
+}
+
+.contenedor-icono {
+    display: flex;
+    flex: 0 0 56px;
+    justify-content: center;
+    align-items: center;
+    border-right: 2px solid var(--gris-borde);
+    background-color: #f8fbff;
+    color: #527395;
+    font-size: 18px;
+}
+
+.grupo-campo input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    padding: 14px 14px;
+    border: none;
+    outline: none;
+    background-color: #ffffff;
+    color: var(--azul-oscuro);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.grupo-campo input::placeholder {
+    color: #8aa0b8;
+}
+
+
+/* =========================================================
+   9. BOTÓN DE VER CONTRASEÑA
+========================================================= */
+.grupo-campo .boton-ver-clave {
+    display: flex;
+    flex: 0 0 54px;
+    width: 54px;
+    min-width: 54px;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background-color: #ffffff;
+    color: #527395;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.grupo-campo .boton-ver-clave:hover {
+    color: var(--azul-principal);
+    background-color: #f8fbff;
+}
+
+
+/* =========================================================
+   10. BOTÓN INGRESAR
+========================================================= */
+.formulario form > button[type="submit"] {
+    display: block;
+    width: 100%;
+    min-height: 58px;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0b74de, #085bb0);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 12px 24px rgba(11, 116, 222, 0.22);
+}
+
+.formulario form > button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(11, 116, 222, 0.28);
+    background: linear-gradient(135deg, #0c6cd0, #064f9c);
+}
+
+
+/* =========================================================
+   11. PIE DE PÁGINA
+========================================================= */
+footer {
+    width: 100%;
+    padding: 18px 12px;
+    background-color: rgba(248, 250, 252, 0.88);
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+    border-top: 1px solid #e8eef5;
+}
+
+
+/* =========================================================
+   12. RESPONSIVE
+========================================================= */
+@media (max-width: 700px) {
+    .marca {
+        gap: 14px;
+        padding: 14px 18px;
+    }
+
+    .icono-carrito {
+        width: 68px;
+        height: 68px;
+        font-size: 34px;
+    }
+
+    .marca-texto h1 {
+        font-size: 30px;
+    }
+
+    .formulario {
+        padding: 40px 28px 34px;
+    }
+
+    .animalito {
+        width: 46px;
+        height: 46px;
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .encabezado {
+        padding: 26px 15px 8px;
+    }
+
+    .marca {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .icono-carrito {
+        width: 58px;
+        height: 58px;
+        font-size: 28px;
+    }
+
+    .marca-texto h1 {
+        font-size: 24px;
+        letter-spacing: -0.5px;
+    }
+
+    .marca-texto p {
+        font-size: 12px;
+    }
+
+    .slogan {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+
+    main {
+        padding: 18px 14px 35px;
+    }
+
+    .formulario {
+        min-height: auto;
+        padding: 34px 18px 28px;
+        border-radius: 18px;
+    }
+
+    .formulario h2 {
+        font-size: 24px;
+    }
+
+    .formulario > p {
+        font-size: 14px;
+    }
+
+    .grupo-campo {
+        min-height: 54px;
+    }
+
+    .formulario form > button[type="submit"] {
+        min-height: 54px;
+    }
+
+    .animal-1,
+    .animal-2 {
+        top: 18px;
+    }
+
+    .animal-3,
+    .animal-4 {
+        bottom: 18px;
+    }
+
+    .animal-2,
+    .animal-4 {
+        display: none;
+    }
+}

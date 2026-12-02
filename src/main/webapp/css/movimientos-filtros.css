@@ -1,0 +1,179 @@
+/* JavaSysWeb 507 - Complemento para filtros del historial.
+   Conservar /css/movimientos.css: este archivo se carga DESPUES. */
+
+.history-filters {
+    margin: 22px 0 20px;
+    padding: clamp(18px, 2.2vw, 28px);
+    background: #f8fbff;
+    border: 1px solid #dce8f7;
+    border-radius: 20px;
+}
+
+.filters-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filters-heading h3 {
+    margin: 0 0 6px;
+    font-size: clamp(17px, 1.5vw, 21px);
+    color: #103867;
+}
+
+.filters-heading p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #6a829d;
+}
+
+.filters-active-tag {
+    display: inline-block;
+    padding: 8px 11px;
+    border: 1px solid #b8dfcd;
+    border-radius: 999px;
+    background: #ecfbf3;
+    color: #075c38;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.history-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.history-filter-field {
+    min-width: 0;
+}
+
+.history-filter-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #123763;
+}
+
+.history-filter-field input,
+.history-filter-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #cbddf3;
+    border-radius: 12px;
+    background: #fff;
+    color: #15345c;
+    font: inherit;
+    font-size: 13px;
+}
+
+.history-filter-field input:focus,
+.history-filter-field select:focus,
+.history-search input:focus {
+    outline: 2px solid #7aafff;
+    outline-offset: 1px;
+}
+
+.filters-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.filters-actions .filters-submit,
+.filters-actions .filters-reset,
+.filters-actions .filters-export {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 17px;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.filters-actions .filters-reset {
+    color: #075bbb;
+    border: 1px solid #d2e4ff;
+    background: #edf5ff;
+}
+
+.filters-actions .filters-export {
+    border: 1px solid #c3e5d0;
+    color: #086035;
+    background: #ecf9f0;
+}
+
+.filters-actions .filters-reset:hover {
+    background: #e0efff;
+}
+
+.filters-actions .filters-export:hover {
+    background: #dff4e7;
+}
+
+.history-search {
+    margin-top: 14px;
+}
+
+.history-empty-search {
+    margin: 14px 0;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f6f9fd;
+    color: #617895;
+    text-align: center;
+}
+
+.history-empty-search[hidden],
+.history-row[hidden] {
+    display: none !important;
+}
+
+.history-footnote {
+    margin-top: 9px;
+    color: #7088a4;
+    font-size: 12px;
+}
+
+@media (max-width: 960px) {
+    .history-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .history-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-actions {
+        justify-content: stretch;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters-actions .filters-submit,
+    .filters-actions .filters-reset,
+    .filters-actions .filters-export {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
