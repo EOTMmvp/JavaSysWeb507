@@ -16,6 +16,44 @@ Proyecto académico desarrollado con Java, Jakarta Servlets, JSP y Microsoft SQL
 - **Mermas y pérdidas:** registro de causas y disminución del inventario, historial filtrable, estimación económica y visualizaciones.
 - Panel general con métricas del inventario.
 
+  
+## 🌐 Demostración en línea
+
+JavaSysWeb 507 es un sistema web de gestión de inventario
+desarrollado con Java 21, JSP, Servlets, Tomcat y SQL Server.
+
+### Acceder a la aplicación
+
+https://chapter-sandpaper-canned.ngrok-free.dev/SEMES2_war_exploded/login
+
+La demostración utiliza ngrok con autenticación adicional.
+
+- Usuario de acceso externo: equipo507
+- Contraseña: solicitarla al responsable del proyecto.
+- Cuentas de prueba de la aplicación: admin_demo y empleado_demo.
+
+La aplicación utiliza la base de datos JavaVentasDB_Prueba
+con información ficticia.
+
+### Disponibilidad
+
+Esta es una demostración académica alojada temporalmente
+en una computadora local.
+
+El enlace funciona únicamente cuando Tomcat, SQL Server
+y ngrok están ejecutándose.
+
+### Instalación local
+
+Los scripts SQL están en la carpeta `sql/`:
+
+1. `00_crear_base_datos.sql`
+2. `01_estructura_y_procedimientos.sql`
+3. `02_datos_demo.sql`
+
+Consultar las instrucciones de instalación del repositorio.
+
+
 ## Tecnologías y requisitos
 
 | Componente | Requisito de referencia |
